@@ -144,10 +144,10 @@ public class Main {
 
             int columnCount = rs.getMetaData().getColumnCount();
 
-            System.out.println(ORANGE + "\n--- Tabelle: " + table + " ---" + RESET);
+            System.out.println(ORANGE + "\n---------------------- Tabelle: " + table + " ----------------------" + RESET);
 
             for (int i = 1; i <= columnCount; i++) {
-                    System.out.print(CYAN + rs.getMetaData().getColumnLabel(i)+ " | " + RESET);
+                    System.out.printf("%s%-20s%s|  ",CYAN, rs.getMetaData().getColumnLabel(i) , RESET);
                 }
                 System.out.println();
             
@@ -156,11 +156,11 @@ public class Main {
             while (rs.next()) {
 
                 for (int i = 1; i <= columnCount; i++) {
-                    System.out.print(rs.getString(i) + " | ");
+                    System.out.printf("%-20s|  ",rs.getString(i));
                 }
                 System.out.println();
             }
-            System.out.println(ORANGE + "-----------------------------------\n" + RESET);
+            System.out.println(ORANGE + "-----------------------------------------------------------\n" + RESET);
 
         } catch (SQLException e) {
             System.out.println(RED + "Fehler beim ausgeben der Tabelle!\n" + RESET);
@@ -187,20 +187,20 @@ public class Main {
 
             int columnCount = rs.getMetaData().getColumnCount();
 
-            System.out.println(ORANGE + "\n--- Benutzer die " + modell + " gemietet haben ---" + RESET);
+            System.out.println(ORANGE + "\n---------------------- Benutzer die " + modell + " gemietet haben ------------------------" + RESET);
             for (int i = 1; i <= columnCount; i++) {
-                    System.out.print(CYAN + rs.getMetaData().getColumnLabel(i)+ " | " + RESET);
+                    System.out.printf("%s%-20s%s|  ", CYAN, rs.getMetaData().getColumnLabel(i), RESET);
                 }
                 System.out.println();
 
             while (rs.next()) {
 
                 for (int i = 1; i <= columnCount; i++) {
-                    System.out.print(rs.getString(i) + " | ");
+                    System.out.printf("%-20s|  ", rs.getString(i));
                 }
                 System.out.println();
             }
-            System.out.println(ORANGE + "-----------------------------------\n" + RESET);
+            System.out.println(ORANGE + "-----------------------------------------------------------\n" + RESET);
 
         } catch (SQLException e) {
             System.out.println(RED + "Fehler beim ausgeben der Tabelle!\n" + RESET);
